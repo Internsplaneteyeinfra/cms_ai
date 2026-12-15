@@ -96,7 +96,7 @@ flutter run -d chrome --dart-define=AI_GATEWAY_URL=http://127.0.0.1:8010 `
 | Variable | Example |
 |----------|---------|
 | `GEMINI_API_KEY` | your Gemini key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
 | `DJANGO_API_BASE_URL` | `https://solar-backend-production-e9a8053f.up.railway.app` (no trailing slash) |
 | `DATABASE_URL` | optional; defaults to SQLite (ephemeral on Railway) |
 
