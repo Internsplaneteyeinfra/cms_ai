@@ -8,7 +8,8 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
-    django_api_base_url: str = "http://127.0.0.1:8009"
+    # Production CMS API on Railway (override via env for local/dev).
+    django_api_base_url: str = "https://solar-backend-production-e9a8053f.up.railway.app"
     host: str = "0.0.0.0"
     port: int = 8010
     database_url: str = "sqlite+aiosqlite:///./data/ai_gateway.db"

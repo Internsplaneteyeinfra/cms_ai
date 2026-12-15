@@ -88,9 +88,34 @@ flutter run -d chrome --dart-define=AI_GATEWAY_URL=http://127.0.0.1:8010 `
   --dart-define=API_BASE_URL=http://127.0.0.1:8009
 ```
 
+## Railway deploy
+
+1. Create a new Railway project from this GitHub repo: `Internsplaneteyeinfra/cms_ai`.
+2. Set environment variables (Variables tab):
+
+| Variable | Example |
+|----------|---------|
+| `GEMINI_API_KEY` | your Gemini key |
+| `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `DJANGO_API_BASE_URL` | `https://solar-backend-production-e9a8053f.up.railway.app` (no trailing slash) |
+| `DATABASE_URL` | optional; defaults to SQLite (ephemeral on Railway) |
+
+3. Deploy. Health check: `GET https://<your-railway-url>/health`
+4. Point Flutter at the Railway URL:
+
+```powershell
+flutter run -d chrome --dart-define=AI_GATEWAY_URL=https://<your-railway-url>
+```
+
+Start command (already in `railway.toml` / `Procfile`):
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
 ## Production notes
 
-- Put the gateway behind HTTPS (nginx / ALB).
-- Use Postgres: `DATABASE_URL=postgresql+asyncpg://...`
-- Restrict CORS `allow_origins` to your app domains.
+- Put the gateway behind HTTPS (Railway provides this).
+- Prefer Postgres on Railway for a durable `DATABASE_URL`.
+- Restrict CORS `allow_origins` to your app domains when ready.
 - Optionally forward analysis to Django `POST /api/detect/json/` from the gateway after success.
