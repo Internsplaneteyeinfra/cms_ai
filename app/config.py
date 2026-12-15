@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     # Production CMS API on Railway (override via env for local/dev).
     django_api_base_url: str = "https://solar-backend-production-e9a8053f.up.railway.app"
     host: str = "0.0.0.0"
